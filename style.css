@@ -1,0 +1,324 @@
+    /* Theme CSS Custom Properties */
+    :root {
+      --bg-page: #f4f4f5;
+      --bg-bar: rgba(255, 255, 255, 0.88);
+      --border-bar: rgba(0, 0, 0, 0.08);
+      --text-primary: #09090b;
+      --text-secondary: #71717a;
+      --input-bg: #f4f4f5;
+      --input-border: rgba(0, 0, 0, 0.12);
+      --input-focus: #2563eb;
+      --toggle-track: #e4e4e7;
+      --toggle-thumb: #ffffff;
+      --toggle-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 1px 1px rgba(0, 0, 0, 0.08);
+      --btn-bg: #f4f4f5;
+      --btn-hover: #e4e4e7;
+      --shape-color: #09090b;
+      --badge-bg: rgba(255, 255, 255, 0.72);
+      --badge-border: rgba(0, 0, 0, 0.08);
+      --divider: rgba(0, 0, 0, 0.1);
+      --header-height: 60px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #09090b;
+      --bg-bar: rgba(24, 24, 27, 0.88);
+      --border-bar: rgba(255, 255, 255, 0.1);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --input-bg: #27272a;
+      --input-border: rgba(255, 255, 255, 0.14);
+      --input-focus: #60a5fa;
+      --toggle-track: #27272a;
+      --toggle-thumb: #52525b;
+      --toggle-thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      --btn-bg: #27272a;
+      --btn-hover: #3f3f46;
+      --shape-color: #fafafa;
+      --badge-bg: rgba(24, 24, 27, 0.72);
+      --badge-border: rgba(255, 255, 255, 0.1);
+      --divider: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow: hidden;
+    }
+
+    /* Hide number input spinners for a cleaner look */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    /* Material Symbols sizing helper */
+    .material-symbols-rounded {
+      font-family: "Material Symbols Rounded";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      user-select: none;
+      font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 20;
+    }
+
+    .material-symbols-rounded.filled {
+      font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 20;
+    }
+
+    /* Top Control Bar */
+    .control-bar {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      min-height: var(--header-height);
+      background-color: var(--bg-bar);
+      border-bottom: 1px solid var(--border-bar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 10px 18px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 1380px) {
+      .control-bar {
+        justify-content: center;
+      }
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .control-divider {
+      width: 1px;
+      height: 24px;
+      background-color: var(--divider);
+      flex-shrink: 0;
+    }
+
+    .label-high {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .label-low {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .aspect-btn {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .aspect-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--btn-hover);
+    }
+
+    .num-input {
+      width: 66px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--input-border);
+      background-color: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.25s ease, box-shadow 0.15s ease;
+    }
+
+    .num-input.compact {
+      width: 56px;
+    }
+
+    .num-input:focus {
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Binary UI Slider Toggle */
+    .slider-toggle {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      width: 68px;
+      height: 32px;
+      padding: 3px;
+      border-radius: 9999px;
+      background-color: var(--toggle-track);
+      border: 1px solid var(--input-border);
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .slider-toggle:focus-visible {
+      box-shadow: 0 0 0 2px var(--input-focus);
+    }
+
+    .slider-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      height: calc(100% - 4px);
+      border-radius: 9999px;
+      background-color: var(--toggle-thumb);
+      box-shadow: var(--toggle-thumb-shadow);
+      transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.25s ease;
+      pointer-events: none;
+    }
+
+    .slider-toggle[data-state="right"] .slider-thumb {
+      transform: translateX(100%);
+    }
+
+    .slider-option {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .slider-toggle[data-state="left"] .slider-option.left,
+    .slider-toggle[data-state="right"] .slider-option.right {
+      color: var(--text-primary);
+    }
+
+    /* Outline +/- buttons */
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--input-border);
+      background-color: var(--btn-bg);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--btn-hover);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Main Stage */
+    .stage {
+      width: 100%;
+      height: calc(100vh - var(--header-height));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      position: relative;
+      padding: 24px;
+    }
+
+    #real-shape {
+      flex-shrink: 0;
+      box-sizing: border-box;
+      border-color: var(--shape-color);
+      border-style: solid;
+      transition:
+        border-radius 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    /* Subtle non-intrusive readout pill */
+    .info-badge {
+      position: fixed;
+      bottom: 14px;
+      left: 16px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background-color: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      pointer-events: none;
+      user-select: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .hidden-control {
+      display: none !important;
+    }
